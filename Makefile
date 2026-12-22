@@ -1,6 +1,6 @@
 TIER ?= l0
 
-.PHONY: help audit lint ci
+.PHONY: help audit lint test ci
 help:
 	@echo "audit - standards-audit.py over this repo (registry + self-conformance)"
 	@echo "lint  - markdownlint (optional; SKIP when absent)"
@@ -14,4 +14,7 @@ lint:
 	@if command -v markdownlint >/dev/null 2>&1; then markdownlint "**/*.md" --config .markdownlint.json; \
 	else echo "SKIP: markdownlint not installed"; fi
 
-ci: audit lint
+ci: audit lint test
+
+test:
+	@bash scripts/tests/test-voice-lint.sh
